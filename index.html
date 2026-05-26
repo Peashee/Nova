@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simple JavaScript Webpage</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0a2185 0%, #5c2791 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: rgb(245, 243, 243);
+            border-radius: 10px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+            padding: 40px;
+            max-width: 500px;
+            width: 100%;
+        }
+
+        h1 {
+            color: #333;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .input-group {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        input {
+            flex: 1;
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 5px;
+            font-size: 16px;
+            transition: border-color 0.3s;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        button {
+            padding: 12px 20px;
+            background: #667eea;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+            transition: background 0.3s;
+        }
+
+        button:hover {
+            background: #764ba2;
+        }
+
+        .output {
+            background: #f5f5f5;
+            padding: 20px;
+            border-radius: 5px;
+            margin-top: 20px;
+            min-height: 60px;
+            display: none;
+        }
+
+        .output.active {
+            display: block;
+        }
+
+        .output p {
+            color: #333;
+            font-size: 18px;
+            margin-bottom: 10px;
+        }
+
+        .counter {
+            text-align: center;
+            margin-top: 20px;
+            padding: 20px;
+            background: #f0f0f0;
+            border-radius: 5px;
+        }
+
+        .counter-value {
+            font-size: 32px;
+            color: #667eea;
+            font-weight: bold;
+            margin: 10px 0;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+        }
+
+        .button-group button {
+            flex: 1;
+            max-width: 100px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Welcome to Nova!</h1>
+
+        <div class="input-group">
+            <input type="text" id="userInput" placeholder="Enter your name...">
+            <button onclick="greetUser()">Greet</button>
+        </div>
+
+        <div id="output" class="output">
+            <p id="message"></p>
+        </div>
+
+        <div class="counter">
+            <h3>Counter</h3>
+            <div class="counter-value" id="counterValue">0</div>
+            <div class="button-group">
+                <button onclick="increment()">+</button>
+                <button onclick="decrement()">-</button>
+                <button onclick="resetCounter()">Reset</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let counter = 0;
+
+        function greetUser() {
+            const userInput = document.getElementById('userInput');
+            const name = userInput.value.trim();
+
+            if (name === '') {
+                alert('Please enter your name!');
+                return;
+            }
+
+            const message = document.getElementById('message');
+            const output = document.getElementById('output');
+            const currentTime = new Date().toLocaleTimeString();
+
+            message.textContent = `Hello, ${name}! It's ${currentTime}`;
+            output.classList.add('active');
+
+            userInput.value = '';
+        }
+
+        function increment() {
+            counter++;
+            updateCounter();
+        }
+
+        function decrement() {
+            counter--;
+            updateCounter();
+        }
+
+        function resetCounter() {
+            counter = 0;
+            updateCounter();
+        }
+
+        function updateCounter() {
+            document.getElementById('counterValue').textContent = counter;
+        }
+
+        // Allow Enter key to greet user
+        document.getElementById('userInput').addEventListener('keypress', function(event) {
+            if (event.key === 'Enter') {
+                greetUser();
+            }
+        });
+    </script>
+</body>
+</html>
